@@ -1,0 +1,13 @@
+# Build artifacts
+build/
+*.o
+*.out
+
+# Compiled binaries
+insurance_sim
+run_tests
+
+# OS & Editor files
+.DS_Store
+.vscode/
+.idea/
