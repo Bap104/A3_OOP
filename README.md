@@ -1,10 +1,12 @@
-# Chủ đề 17: Hệ thống Mô phỏng Bảo hiểm (Tính phí & Bồi thường) — C++17
+# Chủ đề 17: Hệ thống Mô phỏng Bảo hiểm (Tính phí & Bồi thường) — C++11
 
 > **Lưu ý:** Đây là chương trình **mô phỏng phục vụ học tập OOP**, không phải tư vấn bảo hiểm thực tế. Mọi hệ số, hạn mức và công thức dưới đây đều do nhóm tự đặt để minh họa đa hình và các mẫu thiết kế.
 
 ---
 
 ## 1. Kiến trúc lớp & Mẫu thiết kế
+
+Toàn bộ chương trình được tổ chức gọn trong một file duy nhất `main.cpp` (chuẩn **C++11**), không phụ thuộc thư viện ngoài để bất kỳ thành viên nào clone về cũng có thể biên dịch và chạy trực tiếp.
 
 ### Phân cấp kế thừa hợp đồng (`HopDongBaoHiem`)
 ```
@@ -31,7 +33,7 @@ HopDongBaoHiem (Lớp trừu tượng - TT)
 - `KhachHang`: lưu hồ sơ khách hàng và hồ sơ rủi ro (tuổi, nghề nghiệp, mức rủi ro nghề nghiệp 1–3, tiền sử bệnh lý).
 - `YeuCauBoiThuong`: lưu thông tin sự kiện, ngày xảy ra, số tiền yêu cầu, trạng thái (`Chờ xét duyệt`, `Đã duyệt`, `Từ chối`), số tiền được duyệt và lý do.
 - `CongTyBaoHiem`: quản lý danh sách khách hàng, hợp đồng, yêu cầu bồi thường, xét duyệt và thống kê thu chi.
-- `InputUtils` & `MenuHandlers`: kiểm tra nhập liệu an toàn bằng `std::getline` (xử lý chữ vào ô số, rỗng, ngoài phạm vi, EOF) và tách mỗi chức năng menu thành một hàm riêng.
+- Nhóm hàm nhập liệu an toàn (`nhapSoNguyen`, `nhapSoThuc`, `nhapNgayThang`, `nhapCoKhong`, `nhapChuoiKhongRong`) & các hàm xử lý từng chức năng menu (`xuLyLapHopDong`, `xuLyChonCongThucPhi`, `xuLyNopYeuCauBoiThuong`, `xuLyXetDuyet`, `xuLyTraCuuHopDong`, `xuLyThongKe`).
 
 ---
 
@@ -78,20 +80,23 @@ $$\text{Phí} = \text{Phí cơ bản} \times \text{Hệ số loại HĐ} \times 
 
 ## 3. Hướng dẫn biên dịch và chạy
 
-Yêu cầu trình biên dịch hỗ trợ C++17 (`g++` hoặc `clang++`) và `make`:
+Yêu cầu trình biên dịch hỗ trợ **C++11** (`g++` / MinGW hoặc `clang++`):
 
+### Trên Windows (GCC / MinGW)
+```powershell
+g++ -std=c++11 main.cpp -o main.exe
+.\main.exe
+```
+
+### Trên macOS / Linux (Clang hoặc GCC)
 ```bash
-# Biên dịch chương trình chính
-make
+# macOS (Clang)
+clang++ -std=c++11 main.cpp -o main
+./main
 
-# Chạy bộ kiểm thử đơn vị & tích hợp
-make test
-
-# Chạy chương trình tương tác
-make run
-
-# Xóa file biên dịch tạm
-make clean
+# Linux (GCC)
+g++ -std=c++11 main.cpp -o main
+./main
 ```
 
 ---
@@ -102,6 +107,6 @@ make clean
 2. **Chọn công thức tính phí**: đổi công thức mặc định hoặc đổi công thức cho hợp đồng cụ thể và tính lại phí.
 3. **Nộp yêu cầu bồi thường**: tạo yêu cầu bồi thường cho hợp đồng tồn tại.
 4. **Xét duyệt yêu cầu bồi thường**: xét duyệt từng yêu cầu hoặc tất cả yêu cầu đang chờ.
-5. **Tra cứu hợp đồng**: tìm theo mã hợp đồng, mã/tên khách hàng hoặc xem toàn bộ, kèm lịch sử bồi thường.
+5. **Tra cứu hợp đồng**: tìm theo mã hợp đồng, mã/tên khách hàng, xem toàn bộ (kèm lịch sử bồi thường) hoặc cập nhật trạng thái hợp đồng.
 6. **Thống kê phí thu, tiền chi**: tổng hợp số hợp đồng, tổng phí thu, tổng tiền chi, chênh lệch thu – chi và tỷ lệ bồi thường.
 0. **Thoát**.

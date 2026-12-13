@@ -2,8 +2,11 @@
 build/
 *.o
 *.out
+*.exe
 
 # Compiled binaries
+main
+main.exe
 insurance_sim
 run_tests
 
