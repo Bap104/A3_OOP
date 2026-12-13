@@ -1,4 +1,4 @@
-# Chủ đề 17: Hệ thống Mô phỏng Bảo hiểm (Tính phí & Bồi thường) — C++98
+# Chủ đề 17: Hệ thống Mô phỏng Bảo hiểm (Tính phí & Bồi thường) — C++
 
 > **Lưu ý:** Đây là chương trình **mô phỏng phục vụ học tập OOP**, không phải tư vấn bảo hiểm thực tế. Mọi hệ số, hạn mức và công thức dưới đây đều do nhóm tự đặt để minh họa đa hình và các mẫu thiết kế.
 
