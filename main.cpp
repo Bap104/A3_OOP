@@ -1,5 +1,5 @@
 // ============================================================================
-// CHU DE 17: HE THONG MO PHONG BAO HIEM (TINH PHI & BOI THUONG) - C++11
+// CHU DE 17: HE THONG MO PHONG BAO HIEM (TINH PHI & BOI THUONG) - C++98
 // Luu y: Day la chuong trinh mo phong phuc vu hoc tap OOP, khong phai
 //        tu van bao hiem thuc te. Cac he so va cong thuc dung de minh hoa
 //        tinh ke thua, da hinh, Strategy Pattern va Factory Pattern.
@@ -19,20 +19,20 @@
 // PHAN 1: CAC KIEU DU LIEU DUNG CHUNG (ENUM, STRUCT, HAM TIEN ICH)
 // ============================================================================
 
-enum class LoaiHopDong {
+enum LoaiHopDong {
     NHAN_THO = 1,
     SUC_KHOE = 2,
     SUC_KHOE_CAO_CAP = 3,
     XE_CO_GIOI = 4
 };
 
-enum class LoaiCongThucPhi {
+enum LoaiCongThucPhi {
     THEO_TUOI = 1,
     THEO_NGHE_NGHIEP = 2,
     THEO_THOI_HAN = 3
 };
 
-enum class LoaiSuKien {
+enum LoaiSuKien {
     TU_VONG = 1,
     THUONG_TAT_VINH_VIEN = 2,
     NAM_VIEN = 3,
@@ -43,13 +43,13 @@ enum class LoaiSuKien {
     THIEN_TAI_XE = 8
 };
 
-enum class TrangThaiHopDong {
+enum TrangThaiHopDong {
     DANG_HIEU_LUC = 1,
     HET_HAN = 2,
     DA_HUY = 3
 };
 
-enum class TrangThaiYeuCau {
+enum TrangThaiYeuCau {
     CHO_XET_DUYET = 1,
     DA_DUYET = 2,
     TU_CHOI = 3
@@ -170,7 +170,7 @@ struct ThongTinTaoHopDong {
     double mucKhauTru;
 
     ThongTinTaoHopDong()
-        : loai(LoaiHopDong::NHAN_THO),
+        : loai(NHAN_THO),
           phiCoBan(0.0),
           soTienBaoHiem(0.0),
           thoiHanThang(12),
@@ -186,7 +186,7 @@ struct ThongKeLoaiHopDong {
     int soLuong;
     double tongPhi;
 
-    ThongKeLoaiHopDong(LoaiHopDong l = LoaiHopDong::NHAN_THO, int sl = 0, double tp = 0.0)
+    ThongKeLoaiHopDong(LoaiHopDong l = NHAN_THO, int sl = 0, double tp = 0.0)
         : loai(l), soLuong(sl), tongPhi(tp) {}
 };
 
@@ -222,51 +222,51 @@ struct ThongKeTaiChinh {
 
 std::string tenLoaiHopDong(LoaiHopDong loai) {
     switch (loai) {
-        case LoaiHopDong::NHAN_THO: return "Bao hiem Nhan tho";
-        case LoaiHopDong::SUC_KHOE: return "Bao hiem Suc khoe";
-        case LoaiHopDong::SUC_KHOE_CAO_CAP: return "Bao hiem Suc khoe Cao cap";
-        case LoaiHopDong::XE_CO_GIOI: return "Bao hiem Xe co gioi";
+        case NHAN_THO: return "Bao hiem Nhan tho";
+        case SUC_KHOE: return "Bao hiem Suc khoe";
+        case SUC_KHOE_CAO_CAP: return "Bao hiem Suc khoe Cao cap";
+        case XE_CO_GIOI: return "Bao hiem Xe co gioi";
     }
     return "Khong xac dinh";
 }
 
 std::string tenLoaiCongThucPhi(LoaiCongThucPhi loai) {
     switch (loai) {
-        case LoaiCongThucPhi::THEO_TUOI: return "Cong thuc theo tuoi";
-        case LoaiCongThucPhi::THEO_NGHE_NGHIEP: return "Cong thuc theo muc rui ro nghe nghiep";
-        case LoaiCongThucPhi::THEO_THOI_HAN: return "Cong thuc theo thoi han hop dong";
+        case THEO_TUOI: return "Cong thuc theo tuoi";
+        case THEO_NGHE_NGHIEP: return "Cong thuc theo muc rui ro nghe nghiep";
+        case THEO_THOI_HAN: return "Cong thuc theo thoi han hop dong";
     }
     return "Khong xac dinh";
 }
 
 std::string tenLoaiSuKien(LoaiSuKien loai) {
     switch (loai) {
-        case LoaiSuKien::TU_VONG: return "Tu vong";
-        case LoaiSuKien::THUONG_TAT_VINH_VIEN: return "Thuong tat vinh vien";
-        case LoaiSuKien::NAM_VIEN: return "Nam vien dieu tri noi tru";
-        case LoaiSuKien::PHAU_THUAT: return "Phau thuat";
-        case LoaiSuKien::DIEU_TRI_NGOAI_TRU: return "Dieu tri ngoai tru";
-        case LoaiSuKien::TAI_NAN_GIAO_THONG: return "Tai nan giao thong";
-        case LoaiSuKien::MAT_CAP_XE: return "Mat cap xe";
-        case LoaiSuKien::THIEN_TAI_XE: return "Thien tai gay hu hong xe";
+        case TU_VONG: return "Tu vong";
+        case THUONG_TAT_VINH_VIEN: return "Thuong tat vinh vien";
+        case NAM_VIEN: return "Nam vien dieu tri noi tru";
+        case PHAU_THUAT: return "Phau thuat";
+        case DIEU_TRI_NGOAI_TRU: return "Dieu tri ngoai tru";
+        case TAI_NAN_GIAO_THONG: return "Tai nan giao thong";
+        case MAT_CAP_XE: return "Mat cap xe";
+        case THIEN_TAI_XE: return "Thien tai gay hu hong xe";
     }
     return "Khong xac dinh";
 }
 
 std::string tenTrangThaiHopDong(TrangThaiHopDong tt) {
     switch (tt) {
-        case TrangThaiHopDong::DANG_HIEU_LUC: return "Dang hieu luc";
-        case TrangThaiHopDong::HET_HAN: return "Het han";
-        case TrangThaiHopDong::DA_HUY: return "Da huy";
+        case DANG_HIEU_LUC: return "Dang hieu luc";
+        case HET_HAN: return "Het han";
+        case DA_HUY: return "Da huy";
     }
     return "Khong xac dinh";
 }
 
 std::string tenTrangThaiYeuCau(TrangThaiYeuCau tt) {
     switch (tt) {
-        case TrangThaiYeuCau::CHO_XET_DUYET: return "Cho xet duyet";
-        case TrangThaiYeuCau::DA_DUYET: return "Da duyet";
-        case TrangThaiYeuCau::TU_CHOI: return "Tu choi";
+        case CHO_XET_DUYET: return "Cho xet duyet";
+        case DA_DUYET: return "Da duyet";
+        case TU_CHOI: return "Tu choi";
     }
     return "Khong xac dinh";
 }
@@ -282,14 +282,17 @@ std::string tenMucRuiRoNghe(int muc) {
 
 // Dinh dang so tien co dau phay ngan cach hang nghin (VD: 10,000,000 VND)
 std::string dinhDangTien(double soTien) {
-    long long lamTron = static_cast<long long>(soTien >= 0.0 ? soTien + 0.5 : soTien - 0.5);
-    bool am = lamTron < 0;
-    unsigned long long absVal = am ? static_cast<unsigned long long>(-lamTron)
-                                   : static_cast<unsigned long long>(lamTron);
+    bool am = (soTien < 0.0);
+    double giaTriDuong = am ? -soTien : soTien;
+    double lamTron = std::floor(giaTriDuong + 0.5);
 
     std::ostringstream oss;
-    oss << absVal;
+    oss << std::fixed << std::setprecision(0) << lamTron;
     std::string raw = oss.str();
+
+    if (raw == "0") {
+        am = false;
+    }
 
     std::string ketQua;
     int dem = 0;
@@ -382,7 +385,8 @@ bool docSoThucTuChuoi(const std::string& s, double& ketQua) {
     if (!(iss >> ketQua) || (iss >> kyTuDu)) {
         return false;
     }
-    return std::isfinite(ketQua);
+    // Kiem tra khong phai NaN (NaN != NaN) va khong phai vo cuc
+    return (ketQua == ketQua) && ((ketQua - ketQua) == 0.0);
 }
 
 int nhapSoNguyen(const std::string& loiNhac, int minVal, int maxVal) {
@@ -419,7 +423,7 @@ double nhapSoThuc(const std::string& loiNhac, double minVal, double maxVal) {
             std::cout << "Loi nhap: Vui long chi nhap so hop le (khong nhap chu hoac ky tu la).\n";
             continue;
         }
-        if (giaTri < minVal || giaTri > maxVal) {
+        if (!(giaTri >= minVal && giaTri <= maxVal)) {
             std::cout << "Loi nhap: Gia tri ngoai pham vi cho phep [" << minVal
                       << " .. " << maxVal << "]. Vui long nhap lai.\n";
             continue;
@@ -505,25 +509,25 @@ private:
     }
 
 public:
-    double tinhPhi(const ThongTinTinhPhi& thongTin) const override {
+    virtual double tinhPhi(const ThongTinTinhPhi& thongTin) const {
         double tyLeThoiHan = static_cast<double>(thongTin.thoiHanThang) / 12.0;
         return thongTin.phiCoBan * thongTin.heSoLoaiHopDong *
                heSoTuoi(thongTin.tuoiKhachHang) * tyLeThoiHan;
     }
 
-    LoaiCongThucPhi loaiCongThuc() const override {
-        return LoaiCongThucPhi::THEO_TUOI;
+    virtual LoaiCongThucPhi loaiCongThuc() const {
+        return THEO_TUOI;
     }
 
-    std::string tenCongThuc() const override {
-        return tenLoaiCongThucPhi(LoaiCongThucPhi::THEO_TUOI);
+    virtual std::string tenCongThuc() const {
+        return tenLoaiCongThucPhi(THEO_TUOI);
     }
 
-    std::string moTaCongThuc() const override {
+    virtual std::string moTaCongThuc() const {
         return "Phi = PhiCoBan * HeSoLoaiHD * HeSoTuoi (<18:0.85, 18-35:1.0, 36-50:1.25, 51-65:1.6, >65:2.1) * (ThoiHan/12)";
     }
 
-    CongThucPhi* clone() const override {
+    virtual CongThucPhi* clone() const {
         return new CongThucTheoTuoi(*this);
     }
 };
@@ -542,25 +546,25 @@ private:
     }
 
 public:
-    double tinhPhi(const ThongTinTinhPhi& thongTin) const override {
+    virtual double tinhPhi(const ThongTinTinhPhi& thongTin) const {
         double tyLeThoiHan = static_cast<double>(thongTin.thoiHanThang) / 12.0;
         return thongTin.phiCoBan * thongTin.heSoLoaiHopDong *
                heSoNghe(thongTin.mucRuiRoNgheNghiep) * tyLeThoiHan;
     }
 
-    LoaiCongThucPhi loaiCongThuc() const override {
-        return LoaiCongThucPhi::THEO_NGHE_NGHIEP;
+    virtual LoaiCongThucPhi loaiCongThuc() const {
+        return THEO_NGHE_NGHIEP;
     }
 
-    std::string tenCongThuc() const override {
-        return tenLoaiCongThucPhi(LoaiCongThucPhi::THEO_NGHE_NGHIEP);
+    virtual std::string tenCongThuc() const {
+        return tenLoaiCongThucPhi(THEO_NGHE_NGHIEP);
     }
 
-    std::string moTaCongThuc() const override {
+    virtual std::string moTaCongThuc() const {
         return "Phi = PhiCoBan * HeSoLoaiHD * HeSoNghe (Thap:1.0, TB:1.35, Cao:1.85) * (ThoiHan/12)";
     }
 
-    CongThucPhi* clone() const override {
+    virtual CongThucPhi* clone() const {
         return new CongThucTheoNgheNghiep(*this);
     }
 };
@@ -577,25 +581,25 @@ private:
     }
 
 public:
-    double tinhPhi(const ThongTinTinhPhi& thongTin) const override {
+    virtual double tinhPhi(const ThongTinTinhPhi& thongTin) const {
         double tyLeThoiHan = static_cast<double>(thongTin.thoiHanThang) / 12.0;
         return thongTin.phiCoBan * thongTin.heSoLoaiHopDong *
                heSoThoiHan(thongTin.thoiHanThang) * tyLeThoiHan;
     }
 
-    LoaiCongThucPhi loaiCongThuc() const override {
-        return LoaiCongThucPhi::THEO_THOI_HAN;
+    virtual LoaiCongThucPhi loaiCongThuc() const {
+        return THEO_THOI_HAN;
     }
 
-    std::string tenCongThuc() const override {
-        return tenLoaiCongThucPhi(LoaiCongThucPhi::THEO_THOI_HAN);
+    virtual std::string tenCongThuc() const {
+        return tenLoaiCongThucPhi(THEO_THOI_HAN);
     }
 
-    std::string moTaCongThuc() const override {
+    virtual std::string moTaCongThuc() const {
         return "Phi = PhiCoBan * HeSoLoaiHD * HeSoThoiHan (<=12t:1.1, <=36t:1.0, <=60t:0.9, >60t:0.8) * (ThoiHan/12)";
     }
 
-    CongThucPhi* clone() const override {
+    virtual CongThucPhi* clone() const {
         return new CongThucTheoThoiHan(*this);
     }
 };
@@ -680,10 +684,10 @@ public:
 // ============================================================================
 // PHAN 5: PHAN CAP KE THUA HOP DONG BAO HIEM (TINH KE THUA & DA HINH)
 //   HopDongBaoHiem (Truu tuong)
-//   ├── BaoHiemNhanTho
-//   │   └── BaoHiemSucKhoe
-//   │       └── BaoHiemSucKhoeCaoCap
-//   └── BaoHiemXeCoGioi
+//   +-- BaoHiemNhanTho
+//   |   +-- BaoHiemSucKhoe
+//   |       +-- BaoHiemSucKhoeCaoCap
+//   +-- BaoHiemXeCoGioi
 // ============================================================================
 
 bool suKienThuocDanhSach(LoaiSuKien sk, const std::vector<LoaiSuKien>& ds) {
@@ -733,7 +737,7 @@ public:
                    double soTienBaoHiem,
                    const NgayThang& ngayBatDau,
                    int thoiHanThang,
-                   TrangThaiHopDong trangThai = TrangThaiHopDong::DANG_HIEU_LUC)
+                   TrangThaiHopDong trangThai = DANG_HIEU_LUC)
         : maHopDong_(maHopDong),
           khachHang_(khachHang),
           congThucPhi_(congThucPhi),
@@ -799,7 +803,7 @@ public:
     virtual bool kiemTraDieuKien(LoaiSuKien /*loaiSuKien*/,
                                   const NgayThang& ngaySuKien,
                                   std::string& lyDoTuChoi) const {
-        if (trangThai_ != TrangThaiHopDong::DANG_HIEU_LUC) {
+        if (trangThai_ != DANG_HIEU_LUC) {
             lyDoTuChoi = "Hop dong khong con hieu luc (Trang thai: " +
                          tenTrangThaiHopDong(trangThai_) + ").";
             return false;
@@ -864,18 +868,18 @@ public:
 
     const std::string& getNguoiThuHuong() const { return nguoiThuHuong_; }
 
-    double tinhPhi() const override {
+    virtual double tinhPhi() const {
         // He so loai hop dong Bao hiem Nhan tho = 1.20
         return congThucPhi_->tinhPhi(taoThongTinTinhPhi(1.20));
     }
 
-    double mucBoiThuongToiDa() const override {
+    virtual double mucBoiThuongToiDa() const {
         return soTienBaoHiem_;
     }
 
-    bool kiemTraDieuKien(LoaiSuKien loaiSuKien,
-                          const NgayThang& ngaySuKien,
-                          std::string& lyDoTuChoi) const override {
+    virtual bool kiemTraDieuKien(LoaiSuKien loaiSuKien,
+                                  const NgayThang& ngaySuKien,
+                                  std::string& lyDoTuChoi) const {
         if (!HopDongBaoHiem::kiemTraDieuKien(loaiSuKien, ngaySuKien, lyDoTuChoi)) {
             return false;
         }
@@ -887,18 +891,18 @@ public:
         return true;
     }
 
-    LoaiHopDong loaiHopDong() const override {
-        return LoaiHopDong::NHAN_THO;
+    virtual LoaiHopDong loaiHopDong() const {
+        return NHAN_THO;
     }
 
-    std::vector<LoaiSuKien> suKienDuocBaoHiem() const override {
+    virtual std::vector<LoaiSuKien> suKienDuocBaoHiem() const {
         std::vector<LoaiSuKien> ds;
-        ds.push_back(LoaiSuKien::TU_VONG);
-        ds.push_back(LoaiSuKien::THUONG_TAT_VINH_VIEN);
+        ds.push_back(TU_VONG);
+        ds.push_back(THUONG_TAT_VINH_VIEN);
         return ds;
     }
 
-    std::string thongTinChiTiet() const override {
+    virtual std::string thongTinChiTiet() const {
         std::ostringstream oss;
         oss << HopDongBaoHiem::thongTinChiTiet() << "\n"
             << "Nguoi thu huong: " << nguoiThuHuong_;
@@ -931,7 +935,7 @@ public:
 
     double getTyLeChiTra() const { return tyLeChiTra_; }
 
-    double tinhPhi() const override {
+    virtual double tinhPhi() const {
         // He so loai Bao hiem Suc khoe = 1.35; phu phi +15% neu co tien su benh
         double phi = congThucPhi_->tinhPhi(taoThongTinTinhPhi(1.35));
         if (khachHang_->coTienSuBenh()) {
@@ -940,13 +944,13 @@ public:
         return phi;
     }
 
-    double mucBoiThuongToiDa() const override {
+    virtual double mucBoiThuongToiDa() const {
         return soTienBaoHiem_ * tyLeChiTra_;
     }
 
-    bool kiemTraDieuKien(LoaiSuKien loaiSuKien,
-                          const NgayThang& ngaySuKien,
-                          std::string& lyDoTuChoi) const override {
+    virtual bool kiemTraDieuKien(LoaiSuKien loaiSuKien,
+                                  const NgayThang& ngaySuKien,
+                                  std::string& lyDoTuChoi) const {
         if (!HopDongBaoHiem::kiemTraDieuKien(loaiSuKien, ngaySuKien, lyDoTuChoi)) {
             return false;
         }
@@ -958,18 +962,18 @@ public:
         return true;
     }
 
-    LoaiHopDong loaiHopDong() const override {
-        return LoaiHopDong::SUC_KHOE;
+    virtual LoaiHopDong loaiHopDong() const {
+        return SUC_KHOE;
     }
 
-    std::vector<LoaiSuKien> suKienDuocBaoHiem() const override {
+    virtual std::vector<LoaiSuKien> suKienDuocBaoHiem() const {
         std::vector<LoaiSuKien> ds = BaoHiemNhanTho::suKienDuocBaoHiem();
-        ds.push_back(LoaiSuKien::NAM_VIEN);
-        ds.push_back(LoaiSuKien::PHAU_THUAT);
+        ds.push_back(NAM_VIEN);
+        ds.push_back(PHAU_THUAT);
         return ds;
     }
 
-    std::string thongTinChiTiet() const override {
+    virtual std::string thongTinChiTiet() const {
         std::ostringstream oss;
         oss << BaoHiemNhanTho::thongTinChiTiet() << "\n"
             << "Ty le chi tra  : " << static_cast<int>(tyLeChiTra_ * 100) << "%";
@@ -1007,7 +1011,7 @@ public:
     bool coBaoLanhQuocTe() const { return baoLanhQuocTe_; }
     double getHanMucBoSungNgoaiTru() const { return hanMucBoSungNgoaiTru_; }
 
-    double tinhPhi() const override {
+    virtual double tinhPhi() const {
         // Goi cao cap: he so 1.90 neu co bao lanh quoc te, nguoc lai 1.70;
         // phu phi +10% neu khach hang co tien su benh
         double heSo = baoLanhQuocTe_ ? 1.90 : 1.70;
@@ -1018,13 +1022,13 @@ public:
         return phi;
     }
 
-    double mucBoiThuongToiDa() const override {
+    virtual double mucBoiThuongToiDa() const {
         return BaoHiemSucKhoe::mucBoiThuongToiDa() + hanMucBoSungNgoaiTru_;
     }
 
-    bool kiemTraDieuKien(LoaiSuKien loaiSuKien,
-                          const NgayThang& ngaySuKien,
-                          std::string& lyDoTuChoi) const override {
+    virtual bool kiemTraDieuKien(LoaiSuKien loaiSuKien,
+                                  const NgayThang& ngaySuKien,
+                                  std::string& lyDoTuChoi) const {
         if (!HopDongBaoHiem::kiemTraDieuKien(loaiSuKien, ngaySuKien, lyDoTuChoi)) {
             return false;
         }
@@ -1036,17 +1040,17 @@ public:
         return true;
     }
 
-    LoaiHopDong loaiHopDong() const override {
-        return LoaiHopDong::SUC_KHOE_CAO_CAP;
+    virtual LoaiHopDong loaiHopDong() const {
+        return SUC_KHOE_CAO_CAP;
     }
 
-    std::vector<LoaiSuKien> suKienDuocBaoHiem() const override {
+    virtual std::vector<LoaiSuKien> suKienDuocBaoHiem() const {
         std::vector<LoaiSuKien> ds = BaoHiemSucKhoe::suKienDuocBaoHiem();
-        ds.push_back(LoaiSuKien::DIEU_TRI_NGOAI_TRU);
+        ds.push_back(DIEU_TRI_NGOAI_TRU);
         return ds;
     }
 
-    std::string thongTinChiTiet() const override {
+    virtual std::string thongTinChiTiet() const {
         std::ostringstream oss;
         oss << BaoHiemSucKhoe::thongTinChiTiet() << "\n"
             << "Bao lanh QT    : " << (baoLanhQuocTe_ ? "Co" : "Khong") << "\n"
@@ -1106,19 +1110,19 @@ public:
     double getGiaTriXe() const { return giaTriXe_; }
     double getMucKhauTru() const { return mucKhauTru_; }
 
-    double tinhPhi() const override {
+    virtual double tinhPhi() const {
         // He so xe co gioi = 1.15 * heSoLoaiXe
         return congThucPhi_->tinhPhi(taoThongTinTinhPhi(1.15 * heSoLoaiXe()));
     }
 
-    double mucBoiThuongToiDa() const override {
+    virtual double mucBoiThuongToiDa() const {
         double gioiHan = std::min(soTienBaoHiem_, giaTriXe_) - mucKhauTru_;
         return (gioiHan > 0.0) ? gioiHan : 0.0;
     }
 
-    bool kiemTraDieuKien(LoaiSuKien loaiSuKien,
-                          const NgayThang& ngaySuKien,
-                          std::string& lyDoTuChoi) const override {
+    virtual bool kiemTraDieuKien(LoaiSuKien loaiSuKien,
+                                  const NgayThang& ngaySuKien,
+                                  std::string& lyDoTuChoi) const {
         if (!HopDongBaoHiem::kiemTraDieuKien(loaiSuKien, ngaySuKien, lyDoTuChoi)) {
             return false;
         }
@@ -1134,19 +1138,19 @@ public:
         return true;
     }
 
-    LoaiHopDong loaiHopDong() const override {
-        return LoaiHopDong::XE_CO_GIOI;
+    virtual LoaiHopDong loaiHopDong() const {
+        return XE_CO_GIOI;
     }
 
-    std::vector<LoaiSuKien> suKienDuocBaoHiem() const override {
+    virtual std::vector<LoaiSuKien> suKienDuocBaoHiem() const {
         std::vector<LoaiSuKien> ds;
-        ds.push_back(LoaiSuKien::TAI_NAN_GIAO_THONG);
-        ds.push_back(LoaiSuKien::MAT_CAP_XE);
-        ds.push_back(LoaiSuKien::THIEN_TAI_XE);
+        ds.push_back(TAI_NAN_GIAO_THONG);
+        ds.push_back(MAT_CAP_XE);
+        ds.push_back(THIEN_TAI_XE);
         return ds;
     }
 
-    std::string thongTinChiTiet() const override {
+    virtual std::string thongTinChiTiet() const {
         std::ostringstream oss;
         oss << HopDongBaoHiem::thongTinChiTiet() << "\n"
             << "Bien so xe     : " << bienSoXe_ << "\n"
@@ -1186,7 +1190,7 @@ public:
           ngaySuKien_(ngaySuKien),
           soTienYeuCau_(soTienYeuCau),
           moTaSuKien_(moTaSuKien),
-          trangThai_(TrangThaiYeuCau::CHO_XET_DUYET),
+          trangThai_(CHO_XET_DUYET),
           soTienDuocDuyet_(0.0) {
         if (maYeuCau_.empty() || maHopDong_.empty()) {
             throw std::invalid_argument("Ma yeu cau va ma hop dong khong duoc rong.");
@@ -1210,22 +1214,22 @@ public:
     const std::string& getLyDoKetQua() const { return lyDoKetQua_; }
 
     void duyet(double soTienDuyet, const std::string& ghiChu) {
-        if (trangThai_ != TrangThaiYeuCau::CHO_XET_DUYET) {
+        if (trangThai_ != CHO_XET_DUYET) {
             throw std::logic_error("Yeu cau nay da duoc xet duyet truoc do.");
         }
         if (soTienDuyet < 0.0) {
             throw std::invalid_argument("So tien duoc duyet khong duoc am.");
         }
-        trangThai_ = TrangThaiYeuCau::DA_DUYET;
+        trangThai_ = DA_DUYET;
         soTienDuocDuyet_ = soTienDuyet;
         lyDoKetQua_ = ghiChu;
     }
 
     void tuChoi(const std::string& lyDo) {
-        if (trangThai_ != TrangThaiYeuCau::CHO_XET_DUYET) {
+        if (trangThai_ != CHO_XET_DUYET) {
             throw std::logic_error("Yeu cau nay da duoc xet duyet truoc do.");
         }
-        trangThai_ = TrangThaiYeuCau::TU_CHOI;
+        trangThai_ = TU_CHOI;
         soTienDuocDuyet_ = 0.0;
         lyDoKetQua_ = lyDo;
     }
@@ -1239,10 +1243,10 @@ public:
             << "Tien yeu cau: " << dinhDangTien(soTienYeuCau_) << "\n"
             << "Mo ta       : " << (moTaSuKien_.empty() ? "(Khong co)" : moTaSuKien_) << "\n"
             << "Trang thai  : " << tenTrangThaiYeuCau(trangThai_);
-        if (trangThai_ == TrangThaiYeuCau::DA_DUYET) {
+        if (trangThai_ == DA_DUYET) {
             oss << "\nTien duyet  : " << dinhDangTien(soTienDuocDuyet_)
                 << "\nGhi chu     : " << lyDoKetQua_;
-        } else if (trangThai_ == TrangThaiYeuCau::TU_CHOI) {
+        } else if (trangThai_ == TU_CHOI) {
             oss << "\nLy do       : " << lyDoKetQua_;
         }
         return oss.str();
@@ -1259,21 +1263,21 @@ public:
                                       KhachHang* khachHang,
                                       CongThucPhi* congThucPhi) {
         switch (info.loai) {
-            case LoaiHopDong::NHAN_THO:
+            case NHAN_THO:
                 return new BaoHiemNhanTho(
                     info.maHopDong, khachHang, congThucPhi,
                     info.phiCoBan, info.soTienBaoHiem,
                     info.ngayBatDau, info.thoiHanThang,
                     info.nguoiThuHuong);
 
-            case LoaiHopDong::SUC_KHOE:
+            case SUC_KHOE:
                 return new BaoHiemSucKhoe(
                     info.maHopDong, khachHang, congThucPhi,
                     info.phiCoBan, info.soTienBaoHiem,
                     info.ngayBatDau, info.thoiHanThang,
                     info.nguoiThuHuong, info.tyLeChiTra);
 
-            case LoaiHopDong::SUC_KHOE_CAO_CAP:
+            case SUC_KHOE_CAO_CAP:
                 return new BaoHiemSucKhoeCaoCap(
                     info.maHopDong, khachHang, congThucPhi,
                     info.phiCoBan, info.soTienBaoHiem,
@@ -1281,7 +1285,7 @@ public:
                     info.nguoiThuHuong, info.baoLanhQuocTe,
                     info.hanMucBoSungNgoaiTru);
 
-            case LoaiHopDong::XE_CO_GIOI:
+            case XE_CO_GIOI:
                 return new BaoHiemXeCoGioi(
                     info.maHopDong, khachHang, congThucPhi,
                     info.phiCoBan, info.soTienBaoHiem,
@@ -1294,11 +1298,11 @@ public:
 
     static CongThucPhi* taoCongThucPhi(LoaiCongThucPhi loai) {
         switch (loai) {
-            case LoaiCongThucPhi::THEO_TUOI:
+            case THEO_TUOI:
                 return new CongThucTheoTuoi();
-            case LoaiCongThucPhi::THEO_NGHE_NGHIEP:
+            case THEO_NGHE_NGHIEP:
                 return new CongThucTheoNgheNghiep();
-            case LoaiCongThucPhi::THEO_THOI_HAN:
+            case THEO_THOI_HAN:
                 return new CongThucTheoThoiHan();
         }
         throw std::invalid_argument("Loai cong thuc tinh phi khong hop le.");
@@ -1335,7 +1339,7 @@ private:
 public:
     explicit CongTyBaoHiem(const std::string& tenCongTy = "Cong ty Bao hiem Mo phong A3")
         : tenCongTy_(tenCongTy),
-          congThucMacDinh_(HopDongFactory::taoCongThucPhi(LoaiCongThucPhi::THEO_TUOI)),
+          congThucMacDinh_(HopDongFactory::taoCongThucPhi(THEO_TUOI)),
           demKhachHang_(0),
           demHopDong_(0),
           demYeuCau_(0) {}
@@ -1458,7 +1462,7 @@ public:
         if (hd == NULL) {
             throw std::runtime_error("Khong tim thay hop dong co ma '" + maHD + "'.");
         }
-        if (hd->getTrangThai() == TrangThaiHopDong::DA_HUY) {
+        if (hd->getTrangThai() == DA_HUY) {
             throw std::runtime_error("Khong the doi cong thuc phi cho hop dong da huy.");
         }
         hd->setCongThucPhi(HopDongFactory::taoCongThucPhi(loai));
@@ -1494,7 +1498,7 @@ public:
         if (yc == NULL) {
             throw std::runtime_error("Khong tim thay yeu cau boi thuong co ma '" + maYC + "'.");
         }
-        if (yc->getTrangThai() != TrangThaiYeuCau::CHO_XET_DUYET) {
+        if (yc->getTrangThai() != CHO_XET_DUYET) {
             throw std::runtime_error("Yeu cau '" + yc->getMaYeuCau() + "' da duoc xet duyet truoc do (" +
                                      tenTrangThaiYeuCau(yc->getTrangThai()) + ").");
         }
@@ -1527,7 +1531,7 @@ public:
     std::vector<YeuCauBoiThuong*> xetDuyetTatCaChoDuyet() {
         std::vector<YeuCauBoiThuong*> daXuLy;
         for (std::size_t i = 0; i < danhSachYeuCau_.size(); ++i) {
-            if (danhSachYeuCau_[i]->getTrangThai() == TrangThaiYeuCau::CHO_XET_DUYET) {
+            if (danhSachYeuCau_[i]->getTrangThai() == CHO_XET_DUYET) {
                 xetDuyetYeuCau(danhSachYeuCau_[i]->getMaYeuCau());
                 daXuLy.push_back(danhSachYeuCau_[i]);
             }
@@ -1557,7 +1561,7 @@ public:
     std::vector<YeuCauBoiThuong*> getDanhSachYeuCauChoDuyet() const {
         std::vector<YeuCauBoiThuong*> ketQua;
         for (std::size_t i = 0; i < danhSachYeuCau_.size(); ++i) {
-            if (danhSachYeuCau_[i]->getTrangThai() == TrangThaiYeuCau::CHO_XET_DUYET) {
+            if (danhSachYeuCau_[i]->getTrangThai() == CHO_XET_DUYET) {
                 ketQua.push_back(danhSachYeuCau_[i]);
             }
         }
@@ -1571,21 +1575,21 @@ public:
     // -------------------- Thong ke tai chinh --------------------
     ThongKeTaiChinh thongKeTaiChinh() const {
         ThongKeTaiChinh tk;
-        tk.theoLoai.push_back(ThongKeLoaiHopDong(LoaiHopDong::NHAN_THO));
-        tk.theoLoai.push_back(ThongKeLoaiHopDong(LoaiHopDong::SUC_KHOE));
-        tk.theoLoai.push_back(ThongKeLoaiHopDong(LoaiHopDong::SUC_KHOE_CAO_CAP));
-        tk.theoLoai.push_back(ThongKeLoaiHopDong(LoaiHopDong::XE_CO_GIOI));
+        tk.theoLoai.push_back(ThongKeLoaiHopDong(NHAN_THO));
+        tk.theoLoai.push_back(ThongKeLoaiHopDong(SUC_KHOE));
+        tk.theoLoai.push_back(ThongKeLoaiHopDong(SUC_KHOE_CAO_CAP));
+        tk.theoLoai.push_back(ThongKeLoaiHopDong(XE_CO_GIOI));
 
         for (std::size_t i = 0; i < danhSachHopDong_.size(); ++i) {
             HopDongBaoHiem* hd = danhSachHopDong_[i];
             ++tk.tongHopDong;
-            if (hd->getTrangThai() == TrangThaiHopDong::DANG_HIEU_LUC) {
+            if (hd->getTrangThai() == DANG_HIEU_LUC) {
                 ++tk.hopDongHieuLuc;
             } else {
                 ++tk.hopDongHetHanHoacHuy;
             }
 
-            if (hd->getTrangThai() != TrangThaiHopDong::DA_HUY) {
+            if (hd->getTrangThai() != DA_HUY) {
                 double phi = hd->tinhPhi();
                 tk.tongPhiThu += phi;
                 for (std::size_t j = 0; j < tk.theoLoai.size(); ++j) {
@@ -1602,14 +1606,14 @@ public:
             YeuCauBoiThuong* yc = danhSachYeuCau_[i];
             ++tk.tongYeuCau;
             switch (yc->getTrangThai()) {
-                case TrangThaiYeuCau::CHO_XET_DUYET:
+                case CHO_XET_DUYET:
                     ++tk.yeuCauChoDuyet;
                     break;
-                case TrangThaiYeuCau::DA_DUYET:
+                case DA_DUYET:
                     ++tk.yeuCauDaDuyet;
                     tk.tongTienChi += yc->getSoTienDuocDuyet();
                     break;
-                case TrangThaiYeuCau::TU_CHOI:
+                case TU_CHOI:
                     ++tk.yeuCauTuChoi;
                     break;
             }
@@ -1728,9 +1732,9 @@ void inChiTietHopDongKemYeuCau(const CongTyBaoHiem& congTy, const HopDongBaoHiem
                       << " (" << yc->getNgaySuKien().toString() << ") - YC: "
                       << dinhDangTien(yc->getSoTienYeuCau())
                       << " -> " << tenTrangThaiYeuCau(yc->getTrangThai());
-            if (yc->getTrangThai() == TrangThaiYeuCau::DA_DUYET) {
+            if (yc->getTrangThai() == DA_DUYET) {
                 std::cout << " (" << dinhDangTien(yc->getSoTienDuocDuyet()) << ")";
-            } else if (yc->getTrangThai() == TrangThaiYeuCau::TU_CHOI) {
+            } else if (yc->getTrangThai() == TU_CHOI) {
                 std::cout << " (" << yc->getLyDoKetQua() << ")";
             }
             std::cout << "\n";
@@ -1783,7 +1787,7 @@ void xuLyLapHopDong(CongTyBaoHiem& congTy) {
     info.ngayBatDau = nhapNgayThang("Nhap ngay bat dau hieu luc (dd/mm/yyyy): ");
     info.thoiHanThang = nhapSoNguyen("Nhap thoi han hop dong (so thang, 1-360): ", 1, 360);
 
-    if (info.loai == LoaiHopDong::XE_CO_GIOI) {
+    if (info.loai == XE_CO_GIOI) {
         info.bienSoXe = nhapChuoiKhongRong("Nhap bien so xe (VD: 51A-12345): ");
         std::cout << "Chon loai xe:\n"
                   << "  1. Xe may\n"
@@ -1798,10 +1802,10 @@ void xuLyLapHopDong(CongTyBaoHiem& congTy) {
         info.mucKhauTru = nhapSoThuc("Nhap muc khau tru moi vu (VND, >= 0): ", 0.0, info.giaTriXe);
     } else {
         info.nguoiThuHuong = nhapChuoiKhongRong("Nhap ho ten nguoi thu huong: ");
-        if (info.loai == LoaiHopDong::SUC_KHOE) {
+        if (info.loai == SUC_KHOE) {
             int phanTram = nhapSoNguyen("Nhap ty le chi tra y te (%, 10-100, mac dinh 80): ", 10, 100);
             info.tyLeChiTra = static_cast<double>(phanTram) / 100.0;
-        } else if (info.loai == LoaiHopDong::SUC_KHOE_CAO_CAP) {
+        } else if (info.loai == SUC_KHOE_CAO_CAP) {
             info.baoLanhQuocTe = nhapCoKhong("Dang ky bao lanh vien phi quoc te? (c/k): ");
             info.hanMucBoSungNgoaiTru = nhapSoThuc("Nhap han muc bo sung ngoai tru (VND, >= 0): ", 0.0, 1e12);
         }

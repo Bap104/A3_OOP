@@ -1,4 +1,4 @@
-# Chủ đề 17: Hệ thống Mô phỏng Bảo hiểm (Tính phí & Bồi thường) — C++11
+# Chủ đề 17: Hệ thống Mô phỏng Bảo hiểm (Tính phí & Bồi thường) — C++98
 
 > **Lưu ý:** Đây là chương trình **mô phỏng phục vụ học tập OOP**, không phải tư vấn bảo hiểm thực tế. Mọi hệ số, hạn mức và công thức dưới đây đều do nhóm tự đặt để minh họa đa hình và các mẫu thiết kế.
 
@@ -6,7 +6,7 @@
 
 ## 1. Kiến trúc lớp & Mẫu thiết kế
 
-Toàn bộ chương trình được tổ chức gọn trong một file duy nhất `main.cpp` (chuẩn **C++11**), không phụ thuộc thư viện ngoài để bất kỳ thành viên nào clone về cũng có thể biên dịch và chạy trực tiếp.
+Toàn bộ chương trình được tổ chức gọn trong một file duy nhất `main.cpp` (chuẩn **C++98**, tương thích cả C++11 trở lên), không phụ thuộc thư viện ngoài để bất kỳ thành viên nào clone về cũng có thể biên dịch và chạy trực tiếp (kể cả cấu hình mặc định của Dev-C++).
 
 ### Phân cấp kế thừa hợp đồng (`HopDongBaoHiem`)
 ```
@@ -80,22 +80,26 @@ $$\text{Phí} = \text{Phí cơ bản} \times \text{Hệ số loại HĐ} \times 
 
 ## 3. Hướng dẫn biên dịch và chạy
 
-Yêu cầu trình biên dịch hỗ trợ **C++11** (`g++` / MinGW hoặc `clang++`):
+Tương thích **C++98** (không cần bật thêm cờ `-std=c++11` nếu dùng Dev-C++ mặc định):
 
-### Trên Windows (GCC / MinGW)
+### Trên Dev-C++ (Windows)
+1. Mở file `main.cpp`.
+2. Bấm **F9** (Compile), sau đó bấm **F10** (Run) — hoặc bấm **F11** (Compile & Run).
+
+### Trên Windows bằng dòng lệnh (GCC / MinGW)
 ```powershell
-g++ -std=c++11 main.cpp -o main.exe
+g++ -std=c++98 main.cpp -o main.exe
 .\main.exe
 ```
 
 ### Trên macOS / Linux (Clang hoặc GCC)
 ```bash
 # macOS (Clang)
-clang++ -std=c++11 main.cpp -o main
+clang++ -std=c++98 main.cpp -o main
 ./main
 
 # Linux (GCC)
-g++ -std=c++11 main.cpp -o main
+g++ -std=c++98 main.cpp -o main
 ./main
 ```
 
