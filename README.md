@@ -1,65 +1,101 @@
-# Chủ đề 17: Hệ thống Mô phỏng Bảo hiểm (Tính phí & Bồi thường) — C++
+# Chủ đề 17: Hệ thống Mô phỏng Bảo hiểm (Tính phí & Bồi thường) — C++17
 
-> **Lưu ý:** Đây là chương trình **mô phỏng phục vụ học tập OOP**, không phải tư vấn bảo hiểm thực tế. Mọi hệ số, hạn mức và công thức dưới đây đều do nhóm tự đặt để minh họa đa hình và các mẫu thiết kế.
+> **Lưu ý:** Đây là chương trình **mô phỏng phục vụ học tập OOP**, không phải tư vấn bảo hiểm thực tế. Mọi hệ số, hạn mức và công thức dưới đây đều do nhóm tự đặt để minh họa tính đóng gói, kế thừa, đa hình và các mẫu thiết kế (Strategy & Factory).
 
 ---
 
-## 1. Kiến trúc lớp & Mẫu thiết kế
+## 1. Môi trường & Tổ chức mã nguồn (C++17, tách tệp `.h`/`.cpp`)
 
-Toàn bộ chương trình được tổ chức gọn trong một file duy nhất `main.cpp` (chuẩn **C++98**, tương thích cả C++11 trở lên), không phụ thuộc thư viện ngoài để bất kỳ thành viên nào clone về cũng có thể biên dịch và chạy trực tiếp (kể cả cấu hình mặc định của Dev-C++).
+- **Chuẩn ngôn ngữ & trình biên dịch**: C++17 (`-std=c++17`), biên dịch sạch với `-Wall -Wextra -pedantic` trên **g++ (MinGW-W64)** hoặc **Dev-C++** (bật `-std=c++17` trong *Compiler Options*).
+- **Nguyên tắc tách tệp `.h`/`.cpp`**:
+  - Mỗi lớp/nhóm tiện ích được tách thành tệp khai báo giao diện trong `include/*.h` (có `#ifndef ... #define ... #endif`) và tệp cài đặt trong `src/*.cpp`.
+  - Tệp `.h` chỉ giữ khai báo lớp, thuộc tính, chữ ký phương thức và các `#include` tối thiểu cần thiết; phần cài đặt chi tiết nằm trong `.cpp` để giảm phụ thuộc biên dịch chéo và dễ bảo trì.
+
+### Cây thư mục dự án
+```text
+A3_OOP/
+├── include/
+│   ├── Common.h                 # Enum, struct dữ liệu, hàm làm tròn & định dạng tiền, xử lý chuỗi
+│   ├── NgayThang.h              # Lớp NgayThang (đóng gói ngày/tháng/năm, operator-, operator<...)
+│   ├── InputHelper.h            # Nhóm hàm nhập liệu an toàn (tránh treo khi nhập chữ/rỗng/ngoài phạm vi)
+│   ├── CongThucPhi.h            # Strategy Pattern: lớp trừu tượng CongThucPhi & 3 chiến lược tính phí
+│   ├── KhachHang.h              # Lớp KhachHang (hồ sơ khách hàng & mức độ rủi ro)
+│   ├── HopDongBaoHiem.h         # Lớp cơ sở trừu tượng HopDongBaoHiem
+│   ├── BaoHiemNhanTho.h         # Lớp dẫn xuất mức 1: Bảo hiểm Nhân thọ
+│   ├── BaoHiemSucKhoe.h         # Lớp dẫn xuất mức 2: Bảo hiểm Sức khỏe (kế thừa Nhân thọ)
+│   ├── BaoHiemSucKhoeCaoCap.h   # Lớp dẫn xuất mức 3: Bảo hiểm Sức khỏe Cao cấp (kế thừa Sức khỏe)
+│   ├── BaoHiemXeCoGioi.h        # Lớp dẫn xuất mức 1: Bảo hiểm Xe cơ giới
+│   ├── YeuCauBoiThuong.h        # Lớp YeuCauBoiThuong & trạng thái xét duyệt
+│   ├── HopDongFactory.h         # Factory Pattern: HopDongFactory & ThongTinTaoHopDong
+│   ├── CongTyBaoHiem.h          # Lớp quản lý dùng vector<unique_ptr<...>>
+│   └── Menu.h                   # Giao diện menu lặp & các hàm xử lý từng chức năng
+├── src/
+│   ├── Common.cpp
+│   ├── NgayThang.cpp
+│   ├── InputHelper.cpp
+│   ├── CongThucPhi.cpp
+│   ├── KhachHang.cpp
+│   ├── HopDongBaoHiem.cpp
+│   ├── BaoHiemNhanTho.cpp
+│   ├── BaoHiemSucKhoe.cpp
+│   ├── BaoHiemSucKhoeCaoCap.cpp
+│   ├── BaoHiemXeCoGioi.cpp
+│   ├── YeuCauBoiThuong.cpp
+│   ├── HopDongFactory.cpp
+│   ├── CongTyBaoHiem.cpp
+│   ├── Menu.cpp
+│   └── main.cpp
+├── Makefile
+└── README.md
+```
+
+---
+
+## 2. Kiến trúc OOP & Mẫu thiết kế
 
 ### Phân cấp kế thừa hợp đồng (`HopDongBaoHiem`)
-```
-HopDongBaoHiem (Lớp trừu tượng - TT)
+```text
+HopDongBaoHiem (Lớp trừu tượng - phương thức thuần ảo & hàm hủy ảo)
 ├── BaoHiemNhanTho
 │   └── BaoHiemSucKhoe
 │       └── BaoHiemSucKhoeCaoCap
 └── BaoHiemXeCoGioi
 ```
 
-- **Phương thức ảo / đa hình chính trên `HopDongBaoHiem`**:
-  - `tinhPhi()`: tính phí hợp đồng thông qua đối tượng `CongThucPhi` gắn với hợp đồng và hệ số đặc thù của loại bảo hiểm.
-  - `mucBoiThuongToiDa()`: tính hạn mức chi trả tối đa theo từng loại hợp đồng.
-  - `kiemTraDieuKien(loaiSuKien, ngaySuKien, lyDoTuChoi)`: kiểm tra hiệu lực hợp đồng, khoảng thời gian hiệu lực và phạm vi sự kiện được bảo hiểm.
-
-### Mẫu thiết kế (Design Patterns)
-- **Strategy (`CongThucPhi`)**:
-  - `CongThucPhi` (trừu tượng) → `CongThucTheoTuoi`, `CongThucTheoNgheNghiep`, `CongThucTheoThoiHan`.
-  - Cho phép thay đổi công thức tính phí mặc định của công ty hoặc đổi công thức cho từng hợp đồng và tính lại phí ngay tại runtime.
-- **Factory (`HopDongFactory`)**:
-  - Đóng gói việc khởi tạo `BaoHiemNhanTho`, `BaoHiemSucKhoe`, `BaoHiemSucKhoeCaoCap`, `BaoHiemXeCoGioi` và các chiến lược `CongThucPhi`.
-
-### Các lớp nghiệp vụ & điều phối khác
-- `KhachHang`: lưu hồ sơ khách hàng và hồ sơ rủi ro (tuổi, nghề nghiệp, mức rủi ro nghề nghiệp 1–3, tiền sử bệnh lý).
-- `YeuCauBoiThuong`: lưu thông tin sự kiện, ngày xảy ra, số tiền yêu cầu, trạng thái (`Chờ xét duyệt`, `Đã duyệt`, `Từ chối`), số tiền được duyệt và lý do.
-- `CongTyBaoHiem`: quản lý danh sách khách hàng, hợp đồng, yêu cầu bồi thường, xét duyệt và thống kê thu chi.
-- Nhóm hàm nhập liệu an toàn (`nhapSoNguyen`, `nhapSoThuc`, `nhapNgayThang`, `nhapCoKhong`, `nhapChuoiKhongRong`) & các hàm xử lý từng chức năng menu (`xuLyLapHopDong`, `xuLyChonCongThucPhi`, `xuLyNopYeuCauBoiThuong`, `xuLyXetDuyet`, `xuLyTraCuuHopDong`, `xuLyThongKe`).
+### Điểm nhấn theo các tiêu chí OOP (3.2 – 3.6)
+1. **Đóng gói (`NgayThang`, `KhachHang`, `YeuCauBoiThuong`, `HopDongBaoHiem`)**:
+   - Thuộc tính được giấu trong vùng `private`/`protected` (`ngay_`, `thang_`, `nam_` trong `NgayThang`; `congThucPhi_` dạng `std::unique_ptr<CongThucPhi>` trong `HopDongBaoHiem`).
+   - Hàm tạo dùng danh sách khởi tạo (*member initializer list*), kiểm tra dữ liệu đầu vào hợp lệ; hàm hủy ảo `virtual ~HopDongBaoHiem() = default;` và chặn sao chép (`= delete`) đối với lớp sở hữu `unique_ptr`.
+   - Phương thức `const` (`hopLe() const`, `tinhPhi() const`, `mucBoiThuongToiDa() const`, ...).
+   - Nạp chồng toán tử trên `NgayThang`: `operator-` (tính hiệu số ngày chính xác theo Julian Day), `operator<`, `operator<=`, `operator>`, `operator>=`, `operator==`, `operator!=`, `operator<<`.
+2. **Kế thừa (`BaoHiemNhanTho` → `BaoHiemSucKhoe` → `BaoHiemSucKhoeCaoCap`)**:
+   - Tận dụng `protected` (`maHopDong_`, `khachHang_`, `congThucPhi_`, `nguoiThuHuong_`, `tyLeChiTra_`, `taoThongTinTinhPhi(...)`).
+   - Mỗi lớp con gọi hàm tạo lớp cơ sở trực tiếp trong danh sách khởi tạo và định nghĩa lại (`override`) các phương thức ở từng mức (`tinhPhi`, `mucBoiThuongToiDa`, `kiemTraDieuKien`, `suKienDuocBaoHiem`, `thongTinChiTiet`).
+3. **Đa hình & Quản lý bộ nhớ thông minh**:
+   - Lớp trừu tượng `HopDongBaoHiem` và `CongThucPhi` có các phương thức thuần ảo (`= 0`), hàm hủy ảo, và toàn bộ lớp dẫn xuất dùng `override`.
+   - `CongTyBaoHiem` quản lý tài nguyên bằng `std::vector<std::unique_ptr<KhachHang>>`, `std::vector<std::unique_ptr<HopDongBaoHiem>>`, `std::vector<std::unique_ptr<YeuCauBoiThuong>>` và `std::unique_ptr<CongThucPhi>`.
+   - Khi xét duyệt bồi thường (`CongTyBaoHiem::xetDuyetYeuCau`), thống kê (`CongTyBaoHiem::thongKeTaiChinh`) hay hiển thị chi tiết (`inChiTietHopDongKemYeuCau`), chương trình gọi trực tiếp hàm ảo `hd->kiemTraDieuKien(...)`, `hd->mucBoiThuongToiDa()`, `hd->tinhPhi()`, `hd->thongTinChiTiet()` thay cho `if`/`switch` dò kiểu.
+4. **Menu & Kiểm tra dữ liệu nhập (`InputHelper`, `Menu`)**:
+   - Menu lặp vô hạn có lựa chọn `0. Thoát`.
+   - Đọc chuỗi bằng `std::getline`, kiểm tra rỗng, kiểm tra ký tự dư/tràn số (`docSoNguyenTuChuoi`, `docSoThucTuChuoi`, `std::isfinite`), kiểm tra miền giá trị `[minVal, maxVal]`, ngày hợp lệ theo lịch & năm nhuận (`nhapNgayThang`), và bắt `EOF` (`LoiKetThucNhap`) để không bị treo hay lặp vô hạn.
+   - Mỗi chức năng là một hàm riêng (`xuLyLapHopDong`, `xuLyChonCongThucPhi`, `xuLyNopYeuCauBoiThuong`, `xuLyXetDuyet`, `xuLyTraCuuHopDong`, `xuLyThongKe`); lỗi nghiệp vụ báo rõ `"Loi nghiep vu: ..."` rồi quay lại menu.
+5. **Các lưu ý nghiệp vụ của chủ đề Bảo hiểm**:
+   - **Chuyển trạng thái hợp lệ**: `HopDongBaoHiem::coTheChuyenTrangThai` & `chuyenTrangThai` chỉ cho phép chuyển `DANG_HIEU_LUC` → `HET_HAN` hoặc `DA_HUY`; không cho chuyển lại từ `HET_HAN`/`DA_HUY` hay chuyển sang trạng thái hiện tại. `YeuCauBoiThuong::duyet` / `tuChoi` chỉ cho phép xử lý yêu cầu đang `CHO_XET_DUYET`.
+   - **Bồi thường vượt hạn mức & khấu trừ**: `xetDuyetYeuCau` giới hạn số tiền duyệt `std::min(soTienYeuCau, hd->mucBoiThuongToiDa())`. Với `BaoHiemXeCoGioi`, hạn mức bằng `max(0, min(soTienBaoHiem, giaTriXe) - mucKhauTru)` và từ chối nếu hạn mức `<= 0`.
+   - **Làm tròn tiền tệ tránh sai số chia dư**: `lamTronTien()` sử dụng `std::round` đưa phí (`tinhPhi()`) và hạn mức (`mucBoiThuongToiDa()`) về đồng (VND) nguyên ngay tại tầng tính toán, đảm bảo tổng phí thu trong thống kê khớp tuyệt đối với tổng từng hợp đồng hiển thị.
+   - **Đổi công thức tính phí**: `HopDongBaoHiem::setCongThucPhi` chỉ cho phép đổi công thức khi hợp đồng đang `DANG_HIEU_LUC`.
+   - **Kiểm tra ngày hiệu lực & năm nhuận**: `NgayThang::hopLe()`, `congThang()` và `operator-` xử lý chuẩn tháng 2 năm nhuận (29/02) và các tháng 30/31 ngày.
 
 ---
 
-## 2. Bảng hệ số mô phỏng tự đặt
+## 3. Bảng hệ số mô phỏng tự đặt
 
 ### A. Công thức tính phí (`CongThucPhi`)
-Công thức chung:
 $$\text{Phí} = \text{Phí cơ bản} \times \text{Hệ số loại HĐ} \times \text{Hệ số rủi ro/thời hạn} \times \frac{\text{Thời hạn (tháng)}}{12}$$
 
-1. **`CongThucTheoTuoi`** (`Hệ số tuổi`):
-   - Dưới 18 tuổi: `0.85`
-   - 18 – 35 tuổi: `1.00`
-   - 36 – 50 tuổi: `1.25`
-   - 51 – 65 tuổi: `1.60`
-   - Trên 65 tuổi: `2.10`
-
-2. **`CongThucTheoNgheNghiep`** (`Hệ số mức rủi ro nghề nghiệp`):
-   - Mức 1 — Thấp (Văn phòng / Giáo dục): `1.00`
-   - Mức 2 — Trung bình (Kỹ thuật / Dịch vụ): `1.35`
-   - Mức 3 — Cao (Xây dựng / Hầm mỏ / Vận tải nặng): `1.85`
-
-3. **`CongThucTheoThoiHan`** (`Hệ số thời hạn`):
-   - $\le 12$ tháng: `1.10`
-   - $13 - 36$ tháng: `1.00`
-   - $37 - 60$ tháng: `0.90`
-   - $> 60$ tháng: `0.80`
+1. **`CongThucTheoTuoi`** (`Hệ số tuổi`): `< 18`: `0.85` | `18–35`: `1.00` | `36–50`: `1.25` | `51–65`: `1.60` | `> 65`: `2.10`
+2. **`CongThucTheoNgheNghiep`** (`Hệ số rủi ro nghề nghiệp`): Mức 1 (Thấp): `1.00` | Mức 2 (Trung bình): `1.35` | Mức 3 (Cao): `1.85`
+3. **`CongThucTheoThoiHan`** (`Hệ số thời hạn`): `<= 12` tháng: `1.10` | `13–36` tháng: `1.00` | `37–60` tháng: `0.90` | `> 60` tháng: `0.80`
 
 ### B. Hệ số loại hợp đồng, phụ phí & hạn mức bồi thường
 
@@ -70,47 +106,28 @@ $$\text{Phí} = \text{Phí cơ bản} \times \text{Hệ số loại HĐ} \times 
 | `BaoHiemSucKhoeCaoCap` | `1.70` (`1.90` nếu bảo lãnh quốc tế) | `× 1.10` nếu có tiền sử bệnh | `SoTienBaoHiem + hanMucBoSungNgoaiTru` | Kế thừa Sức khỏe + Điều trị ngoại trú |
 | `BaoHiemXeCoGioi` | `1.15 × HeSoLoaiXe` (Xe máy `0.80`, Ô tô con `1.20`, Xe tải `1.50`) | Không | `max(0, min(SoTienBaoHiem, GiaTriXe) - MucKhauTru)` | Tai nạn giao thông, Mất cắp xe, Thiên tai xe |
 
-### C. Quy tắc xét duyệt bồi thường
-1. Hợp đồng phải ở trạng thái `Đang hiệu lực`.
-2. `ngaySuKien` phải nằm trong `[ngayBatDau, ngayKetThuc]`.
-3. `loaiSuKien` phải nằm trong danh sách sự kiện được bảo hiểm của loại hợp đồng tương ứng.
-4. Số tiền duyệt = $\min(\text{Số tiền yêu cầu}, \text{mucBoiThuongToiDa}())$.
-
 ---
 
-## 3. Hướng dẫn biên dịch và chạy
+## 4. Hướng dẫn biên dịch và chạy
 
-Tương thích **C++98** (không cần bật thêm cờ `-std=c++11` nếu dùng Dev-C++ mặc định):
-
-### Trên Dev-C++ (Windows)
-1. Mở file `main.cpp`.
-2. Bấm **F9** (Compile), sau đó bấm **F10** (Run) — hoặc bấm **F11** (Compile & Run).
-
-### Trên Windows bằng dòng lệnh (GCC / MinGW)
+### Trên Windows bằng dòng lệnh (`g++` / MinGW)
 ```powershell
-g++ -std=c++98 main.cpp -o main.exe
+g++ -std=c++17 -Wall -Wextra -pedantic -Iinclude src/*.cpp -o main.exe
+.\main.exe
+```
+Hoặc dùng `Makefile`:
+```powershell
+mingw32-make
 .\main.exe
 ```
 
-### Trên macOS / Linux (Clang hoặc GCC)
-```bash
-# macOS (Clang)
-clang++ -std=c++98 main.cpp -o main
-./main
+### Trên Dev-C++ (Windows)
+1. Tạo Project mới (**File → New → Project → Console Application**) hoặc thêm toàn bộ các tệp trong `include/` và `src/` vào project.
+2. Vào **Project → Project Options → Parameters → C++ Compiler** (hoặc **Tools → Compiler Options**), thêm cờ `-std=c++17` và đường dẫn include `-Iinclude`.
+3. Bấm **F11** (Compile & Run).
 
-# Linux (GCC)
-g++ -std=c++98 main.cpp -o main
+### Trên macOS / Linux
+```bash
+g++ -std=c++17 -Wall -Wextra -pedantic -Iinclude src/*.cpp -o main
 ./main
 ```
-
----
-
-## 4. Menu chức năng
-
-1. **Lập hợp đồng bảo hiểm**: tạo/chọn khách hàng, chọn 1 trong 4 loại bảo hiểm qua `HopDongFactory`.
-2. **Chọn công thức tính phí**: đổi công thức mặc định hoặc đổi công thức cho hợp đồng cụ thể và tính lại phí.
-3. **Nộp yêu cầu bồi thường**: tạo yêu cầu bồi thường cho hợp đồng tồn tại.
-4. **Xét duyệt yêu cầu bồi thường**: xét duyệt từng yêu cầu hoặc tất cả yêu cầu đang chờ.
-5. **Tra cứu hợp đồng**: tìm theo mã hợp đồng, mã/tên khách hàng, xem toàn bộ (kèm lịch sử bồi thường) hoặc cập nhật trạng thái hợp đồng.
-6. **Thống kê phí thu, tiền chi**: tổng hợp số hợp đồng, tổng phí thu, tổng tiền chi, chênh lệch thu – chi và tỷ lệ bồi thường.
-0. **Thoát**.
