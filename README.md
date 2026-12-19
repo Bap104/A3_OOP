@@ -108,26 +108,85 @@ $$\text{Phí} = \text{Phí cơ bản} \times \text{Hệ số loại HĐ} \times 
 
 ---
 
-## 4. Hướng dẫn biên dịch và chạy
+## 4. Hướng dẫn cài đặt, biên dịch và chạy
 
-### Trên Windows bằng dòng lệnh (`g++` / MinGW)
+### A. Yêu cầu môi trường & Cài đặt trình biên dịch
+
+Chương trình sử dụng chuẩn **C++17** (`-std=c++17`) và chỉ dùng thư viện chuẩn C++, không cần thư viện ngoài.
+
+#### 1. Trên Windows
+- **Cách 1 — Dùng `g++` (MinGW-W64 / WinLibs) qua dòng lệnh (Khuyên dùng):**
+  1. Kiểm tra đã có `g++` chưa bằng PowerShell hoặc CMD:
+     ```powershell
+     g++ --version
+     ```
+  2. Nếu chưa có, cài nhanh bằng `winget` (PowerShell):
+     ```powershell
+     winget install BrechtSanders.WinLibs.POSIX.UCRT
+     ```
+     Sau khi cài xong, đóng và mở lại cửa sổ terminal rồi chạy lại `g++ --version` để kiểm tra.
+- **Cách 2 — Dùng Dev-C++:**
+  - Cài **Embarcadero Dev-C++** (đi kèm TDM-GCC hỗ trợ `-std=c++17`).
+
+#### 2. Trên macOS / Linux
+- **macOS**: cài Command Line Tools (`xcode-select --install`).
+- **Ubuntu / Debian**: cài bộ biên dịch C++ (`sudo apt update && sudo apt install build-essential`).
+
+---
+
+### B. Cách biên dịch và chạy chương trình
+
+Mở terminal tại thư mục gốc `A3_OOP` (nơi chứa `include/`, `src/` và `Makefile`) và chọn 1 trong các cách sau:
+
+#### Cách 1: Windows PowerShell / CMD với `g++`
 ```powershell
 g++ -std=c++17 -Wall -Wextra -pedantic -Iinclude src/*.cpp -o main.exe
 .\main.exe
 ```
-Hoặc dùng `Makefile`:
+*(Nếu dùng Command Prompt `cmd.exe`, gõ `main.exe` để chạy.)*
+
+#### Cách 2: Windows dùng `Makefile` (`mingw32-make`)
 ```powershell
 mingw32-make
 .\main.exe
 ```
+Khi cần dọn tệp biên dịch cũ để build lại từ đầu:
+```powershell
+mingw32-make clean
+mingw32-make
+```
 
-### Trên Dev-C++ (Windows)
-1. Tạo Project mới (**File → New → Project → Console Application**) hoặc thêm toàn bộ các tệp trong `include/` và `src/` vào project.
-2. Vào **Project → Project Options → Parameters → C++ Compiler** (hoặc **Tools → Compiler Options**), thêm cờ `-std=c++17` và đường dẫn include `-Iinclude`.
-3. Bấm **F11** (Compile & Run).
+#### Cách 3: Trên Dev-C++ (Windows)
+1. Mở Dev-C++ → **File → New → Project → Console Application** (chọn **C++ Project**), lưu `.dev` vào thư mục `A3_OOP`.
+2. Nếu Dev-C++ tự tạo sẵn một `main.cpp` mẫu ở thư mục gốc, hãy **gỡ/xóa file mẫu đó khỏi Project** (tránh trùng hàm `main()` với `src/main.cpp`).
+3. Chọn **Project → Add to Project** (hoặc chuột phải tên Project → **Add to Project**), thêm toàn bộ các tệp trong `src/*.cpp` và `include/*.h`.
+4. Vào **Project → Project Options → Parameters → C++ Compiler**, thêm:
+   ```text
+   -std=c++17 -Iinclude
+   ```
+   *(Hoặc thêm thư mục `include` tại tab **Directories → Include Directories** và giữ `-std=c++17` ở **C++ Compiler**.)*
+5. Nhấn **F9** để biên dịch, **F10** để chạy — hoặc **F11** (**Compile & Run**).
 
-### Trên macOS / Linux
+#### Cách 4: Trên macOS / Linux
+Biên dịch trực tiếp bằng `g++` (hoặc `make`):
 ```bash
 g++ -std=c++17 -Wall -Wextra -pedantic -Iinclude src/*.cpp -o main
 ./main
 ```
+Hoặc dùng `Makefile`:
+```bash
+make
+./main
+```
+
+---
+
+### C. Luồng thao tác nhanh khi chạy chương trình
+
+1. Chọn **`1. Lap hop dong bao hiem`** → nhập thông tin khách hàng (hoặc chọn khách hàng đã có), chọn loại bảo hiểm (`1`–`4`), nhập phí cơ bản, số tiền bảo hiểm, ngày bắt đầu (`dd/mm/yyyy`), thời hạn (tháng).
+2. Chọn **`2. Chon cong thuc tinh phi`** → đổi công thức mặc định hoặc đổi công thức cho một hợp đồng cụ thể để xem phí tính lại theo Strategy Pattern.
+3. Chọn **`3. Nop yeu cau boi thuong`** → nhập mã hợp đồng (ví dụ `HD001`), loại sự kiện, ngày xảy ra, số tiền yêu cầu.
+4. Chọn **`4. Xet duyet yeu cau boi thuong`** → duyệt theo mã (`YC001`) hoặc duyệt toàn bộ; hệ thống tự kiểm tra trạng thái hợp đồng, thời hạn hiệu lực, phạm vi sự kiện và hạn mức tối đa.
+5. Chọn **`5. Tra cuu hop dong`** → tìm theo mã hợp đồng, mã/tên khách hàng, xem toàn bộ hợp đồng kèm lịch sử bồi thường, hoặc cập nhật trạng thái (`Dang hieu luc` → `Het han` / `Da huy`).
+6. Chọn **`6. Thong ke phi thu, tien chi`** → xem tổng hợp đồng, tổng phí thu, tổng tiền chi, chênh lệch và tỷ lệ bồi thường.
+7. Chọn **`0. Thoat`** để kết thúc chương trình.
